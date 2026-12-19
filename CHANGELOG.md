@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Fixed
+
+- **Works with build123d 0.15**, which replaces the `OCP` bindings with `nanocct`.
+  The package now uses whichever the installed build123d uses.
+
 ### Added
 
 - **The title-block arrangement is the caller's to own** — `TitleBlock` now

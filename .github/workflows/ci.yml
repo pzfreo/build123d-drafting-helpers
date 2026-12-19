@@ -52,3 +52,22 @@ jobs:
         # [tool.pytest.ini_options]. The heaviest test (full specimen-sheet SVG
         # export) can exceed 120 s on the slower macOS runners.
         run: uv run pytest tests/ -v
+
+  # 0.15 replaces OCP with nanocct and needs Python 3.12+, so it is installed
+  # outside the universal lock the job above uses.
+  test-nanocct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v8.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          uv venv
+          uv pip install "build123d==0.15.0" pytest pytest-timeout "pytest-cov>=7.1.0" -e .
+
+      - name: Run tests
+        run: uv run --no-sync pytest tests/ -v

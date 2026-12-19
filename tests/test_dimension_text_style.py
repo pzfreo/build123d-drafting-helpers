@@ -192,7 +192,7 @@ def test_zero_padding_keeps_finite_strokes_out_of_text_and_frame(
     for text_or_frame in [*text_shapes, *frames]:
         for line in line_faces:
             overlap = line.intersect(text_or_frame)
-            assert overlap is None or overlap.area < 1e-8
+            assert not overlap or sum(face.area for face in overlap.faces()) < 1e-8
     if basic:
         bbox = frames[0].bounding_box()
         assert dimension.label_bbox == pytest.approx(
@@ -217,7 +217,7 @@ def test_short_above_label_never_intersects_actual_arrowheads(padding, orientati
     assert len(text.faces()) == 12
     for other in faces[:-1]:
         overlap = text.intersect(other)
-        assert overlap is None or overlap.area < 1e-8
+        assert not overlap or sum(face.area for face in overlap.faces()) < 1e-8
 
 
 def test_styled_safe_dimension_keeps_long_text_and_transformed_metadata():

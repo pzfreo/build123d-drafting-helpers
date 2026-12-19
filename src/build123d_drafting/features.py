@@ -33,15 +33,14 @@ This module also hosts the low-level cylinder analysis that
 import math
 from dataclasses import dataclass
 
-from OCP.BRepAdaptor import BRepAdaptor_Surface
-from OCP.GeomAbs import (
-    GeomAbs_Cone,
-    GeomAbs_Cylinder,
-    GeomAbs_Plane,
-    GeomAbs_Sphere,
-    GeomAbs_Torus,
-)
-from OCP.TopAbs import TopAbs_Orientation
+from build123d_drafting._occt import occt
+
+BRepAdaptor_Surface = occt("BRepAdaptor").BRepAdaptor_Surface
+_geom_abs = occt("GeomAbs")
+GeomAbs_Cone, GeomAbs_Cylinder = _geom_abs.GeomAbs_Cone, _geom_abs.GeomAbs_Cylinder
+GeomAbs_Plane, GeomAbs_Sphere = _geom_abs.GeomAbs_Plane, _geom_abs.GeomAbs_Sphere
+GeomAbs_Torus = _geom_abs.GeomAbs_Torus
+TopAbs_Orientation = occt("TopAbs").TopAbs_Orientation
 
 # Cylinder patches around one axis spanning half a turn or less in total are
 # not holes or bosses: quarter-turn patches are edge blends (fillets/rounds)
