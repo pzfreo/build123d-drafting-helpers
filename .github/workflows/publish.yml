@@ -3,20 +3,30 @@ name: Publish
 on:
   release:
     types: [published]
+  # Retry a release whose publish run failed, from its tag.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v0.15.6
+        required: true
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
       - uses: astral-sh/setup-uv@v8.2.0
         with:
           enable-cache: true
       - name: Sync version with release tag
         run: |
-          tag=${{ github.event.release.tag_name }}
-          version=${tag#v}
-          uv version "$version"
+          # --frozen: only set the version, do not install the dependencies.
+          uv version --frozen "${TAG#v}"
       - run: uv build
       - uses: actions/upload-artifact@v7
         with:
